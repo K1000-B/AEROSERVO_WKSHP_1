@@ -1,0 +1,75 @@
+\setlength{\footskip}{33pt}
+\author{BRIARD Camile Sam Adam}
+\date{May 25, 2026}
+\newcommand{\reportheader}{WORKSHOP 1 - AEROSERVOELASTICITY}
+\newcommand{\reporttitle}{WORKSHOP 1}
+\newcommand{\reportcourse}{Aeroelasticity of Fixed and Rotary Wing Aircraft}
+\newcommand{\reportsubtitle}{Workshop Report}
+\newcommand{\reportstudent}{Camile BRIARD, Giacomo LANZI, Romain REICH}
+\newcommand{\reportpersoncode}{11154383, 10834484, ???????}
+\newcommand{\reportprofessor}{G. Quaranta}
+\newcommand{\reportdate}{Decembre 10, 2026}
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+% En-tête
+\fancyhead[L]{\color{customblue}\leftmark}
+\fancyhead[R]{\color{customblue}\reportheader}
+
+% Pied de page
+\fancyfoot[L]{\color{customblue}\theauthor}
+\fancyfoot[R]{\color{customblue}\thepage}
+
+
+
+% Couleur du trait du pied de page
+\renewcommand{\footrulewidth}{0.4pt} % Épaisseur du trait
+\renewcommand{\footruleskip}{5pt}    % Espace entre le trait et le texte
+\renewcommand{\footrule}{\color{customblue}\hrule width\headwidth height\footrulewidth} % Couleur du trait
+
+\newcommand{\parttitle}{}% Espace entre le trait et le texte du pied de page
+\renewcommand{\leftmark}{\parttitle}
+\newcommand{\encadrage}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[thick] ([shift={(0.5cm, -0.5cm)}]current page.north west) rectangle ([shift={(-0.5cm, 0.5cm)}]current page.south east);
+    \end{tikzpicture}}
+
+
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\uul}[1]{\underline{\underline{#1}}}
+\newcommand{\vq}{\ul{\mathbf{q}}}
+\newcommand{\vqw}{\ul{\mathbf{q}_w}}
+\newcommand{\vqt}{\ul{\mathbf{q}_\theta}}
+\newcommand{\N}{\ul{\mathbf{N}}}
+\newcommand{\Nw}{\ul{\mathbf{N}_w}}
+\newcommand{\Nwy}{\Nw\!\left(\tfrac{y}{b}\right)}
+\newcommand{\Nt}{\ul{\mathbf{N}_\theta}}
+\newcommand{\Nty}{\Nt\!\left(\tfrac{y}{b}\right)}
+\newcommand{\Mm}{\uul{\mathbf{M}}}
+\newcommand{\Kk}{\uul{\mathbf{K}}}
+\newcommand{\Cc}{\uul{\mathbf{C}}}
+\newcommand{\Phim}{\uul{\boldsymbol{\Phi}}}
+\newcommand{\vphi}{\ul{\boldsymbol{\varphi}}}
+\newcommand{\vzeta}{\ul{\boldsymbol{\zeta}}}
+\newcommand{\Uinf}{U_\infty}
+\newcommand{\F}{\ul{\mathbf{F}}}
+
+\newcommand{\Cmod}{\Cc^{\textit{\tiny(mod)}}}
+\newcommand{\KAmod}{\Kk_A^{\textit{\tiny(mod)}}}
+
+\newcommand{\uub}[2]{%
+\underset{#1}{\underbrace{#2}}%
+}
+
+\newcommand{\hh}{\ul{\mathbf{H}}}
+\newcommand{\Hh}{\uul{\mathbf{H}}}
+\setlength{\columnsep}{1.2em}      % espacement entre colonnes
+\setlength{\columnseprule}{0pt}    % pas de filet vertical (0.4pt pour en avoir un)
+
+
+
+\newcommand{\highlight}[1]{%
+  {\setlength{\fboxrule}{1pt}%
+   \fcolorbox{red!80}{red!5}{\hspace{0.2em}$\displaystyle#1$\hspace{0.2em}}}}
+
+  

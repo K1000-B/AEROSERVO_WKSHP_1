@@ -1,0 +1,94 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{01-Config/Package,01-Config/Macros}
+
+\usepackage{csquotes} % Requis par biblatex
+\usepackage[backend=biber, style=numeric, url=true, doi=false, eprint=false]{biblatex}
+
+
+\renewcommand{\reportheader}{WORKSHOP 1 - AEROSERVOELASTICITY}
+\renewcommand{\reporttitle}{WORKSHOP 1}
+\renewcommand{\reportcourse}{Aeroelasticity of Fixed and Rotary Wing Aircraft}
+\renewcommand{\reportsubtitle}{\LARGE \textbf{\textit{Workshop Report}}}
+\renewcommand{\reportdate}{December 10, 2026}
+
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{ulem}
+\normalem
+
+%\renewcommand{\thesubsection}{\arabic{subsection}}
+
+%--- Carré ombré (section) ---
+\newcommand{\sectionbox}[1]{%
+  \begin{tikzpicture}[baseline=(num.base)]
+    \node[fill=black!55, rounded corners=1pt,
+          minimum size=1.2em, inner sep=3pt,
+          xshift=2pt, yshift=-2pt] {};
+    \node[draw=black, fill=white, line width=0.8pt,
+          rounded corners=1pt, minimum size=1.2em, inner sep=3pt,
+          font=\bfseries] (num) {#1};
+  \end{tikzpicture}%
+}
+
+%--- Rond ombré (sous-section) ---
+\newcommand{\subsectioncircle}[1]{%
+  \begin{tikzpicture}[baseline=(num.base)]
+    \node[circle, fill=black!55,
+          minimum size=1.2em, inner sep=3pt,
+          xshift=2pt, yshift=-2pt] {};
+    \node[draw=black, fill=white, line width=0.8pt,
+          circle, minimum size=1.2em, inner sep=3pt,
+          font=\bfseries] (num) {#1};
+  \end{tikzpicture}%
+}
+
+%--- Section : carré ombré + titre doublement souligné ---
+% explicit form : le titre est l'argument {#1} du 1er champ
+\titleformat{\section}[block]
+  {\normalfont\Large\bfseries}
+  {\sectionbox{\thesection}}
+  {0.8em}
+  {\uppertitle}
+
+% commande qui met en majuscules PUIS souligne
+\newcommand{\uppertitle}[1]{\uuline{\MakeUppercase{#1}}}
+
+%--- Sous-section : rond ombré + titre simplement souligné ---
+\titleformat{\subsection}[block]
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {0.8em}
+  {\uline}
+
+%--- Versions étoilées ---
+\titleformat{name=\section,numberless}[block]
+  {\normalfont\Large\bfseries}{}{0pt}{\uuline}
+\titleformat{name=\subsection,numberless}[block]
+  {\normalfont\large\bfseries}{}{0pt}{\uline}
+
+\begin{document}
+
+\input{01-Config/title_page}
+
+
+% CORPS DU DOCUMENT
+\input{02-report/INTRO}
+\input{02-report/Q1}
+\input{02-report/Q2}
+\input{02-report/Q3}
+\input{02-report/Q4}
+\input{02-report/Conclusion}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%\newpage             %%
+%%\nocite{*}           %%
+%%\printbibliography   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\end{document}
